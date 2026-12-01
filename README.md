@@ -4,6 +4,10 @@
 
 Public distribution repository. Development remains private.
 
+## Getting started
+
+Start with the [Getting Started Guide](docs/GETTING-STARTED.md) for Node.js, npm, optional Git, platform compatibility, ZIP downloads and troubleshooting. The planned installer requires Node.js and npm; Git is recommended but optional.
+
 ## Status
 
 Development preview installer scripts are available for review. No approved application archive or official release has been published. Do not run these scripts against a production installation.
