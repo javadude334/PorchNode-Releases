@@ -1,3 +1,3 @@
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0install.ps1"
-exit /b %ERRORLEVEL%
+node "%~dp0install.mjs" %*
+exit /b %errorlevel%
