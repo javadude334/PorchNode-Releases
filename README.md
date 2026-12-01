@@ -1,11 +1,31 @@
 # PorchNode Releases
 
-Official distribution repository for **PorchNode** — *Your BBS. Your Community. Your Way.*
+**Your BBS. Your Community. Your Way.**
 
-Development takes place in the private `javadude334/PorchNode` repository. This public repository contains only approved distribution artifacts and public-facing documentation.
+Public distribution repository. Development remains private.
 
-**Status: Pre-release. No official installers, binaries, tags or releases have been published.**
+## Status
 
-Target platforms include Windows, Linux, macOS and Raspberry Pi ARM64; actual availability will be announced after platform-specific testing.
+Development preview installer scripts are available for review. No approved application archive or official release has been published. Do not run these scripts against a production installation.
+
+## Installation preview
+
+Clone this repository (or download its ZIP).
+
+Linux/macOS:
+
+    git clone https://github.com/javadude334/PorchNode-Releases.git
+    cd PorchNode-Releases
+    bash install.sh
+
+Windows:
+
+    git clone https://github.com/javadude334/PorchNode-Releases.git
+    cd PorchNode-Releases
+    install.cmd
+
+The bootstrap currently requires a locally supplied, maintainer-approved application archive and SHA-256 checksum. It downloads a private Node 24 runtime, checks its checksum, and creates a fresh isolated installation with loopback Web port 8081 and Telnet port 2324. It refuses existing installation directories. Use only trusted reviewed archives. Start manually using the generated start script.
+
+Linux x64/ARM64, macOS Intel/ARM64 and Windows x64 are intended targets, not yet certified. Windows x86 remote Door Agent, component selection, embedded Door Coordinator setup, registration, automatic startup, upgrade and repair remain pending. The preview archive uses TypeScript runtime execution and requires no global npm on the destination.
 
 See [Release policy](docs/RELEASE-POLICY.md).
