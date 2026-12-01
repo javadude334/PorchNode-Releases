@@ -5,13 +5,15 @@ cd "$(dirname "$0")"
 echo 'PorchNode development installer'
 echo 'Fresh isolated installation only; existing installations are not modified.'
 read -rp 'Installation directory [$HOME/porchnode-preview]: ' root
-root="$(realpath -m "${root:-$HOME/porchnode-preview}")"
+root="${root:-$HOME/porchnode-preview}"
+case "$root" in /*) ;; *) root="$PWD/$root";; esac
 if [[ -e "$root" ]]; then echo 'Choose a new directory.' >&2; exit 1; fi
 read -rp 'Approved application archive (local path): ' archive
-archive="$(realpath "$archive")"
+archive="$(cd "$(dirname "$archive")" && pwd)/$(basename "$archive")"
 read -rp 'Approved SHA256 checksum: ' hash
 [[ "$hash" =~ ^[a-fA-F0-9]{64}$ ]] || exit 1
-printf '%s  %s\n' "$hash" "$archive" | sha256sum -c -
+if command -v sha256sum >/dev/null; then checksum=(sha256sum); else checksum=(shasum -a 256); fi
+printf '%s  %s\n' "$hash" "$archive" | "${checksum[@]}" -c -
 case "$(uname -s):$(uname -m)" in
  Linux:x86_64) target=linux-x64;;
  Linux:aarch64) target=linux-arm64;;
@@ -26,7 +28,7 @@ file="node-$version-$target.tar.gz"
 base="https://nodejs.org/dist/$version"
 curl -fsSL "$base/$file" -o "$tmp/$file"
 curl -fsSL "$base/SHASUMS256.txt" -o "$tmp/SHASUMS256.txt"
-(cd "$tmp"; grep "  $file$" SHASUMS256.txt | sha256sum -c -)
+(cd "$tmp"; grep "  $file$" SHASUMS256.txt | "${checksum[@]}" -c -)
 mkdir -p "$root"/{app,runtime,config,data}
 tar -xzf "$tmp/$file" -C "$root/runtime" --strip-components=1
 tar -xzf "$archive" -C "$root/app"
